@@ -34,7 +34,7 @@ properties/Object
 		Scale: Would recommend mouseover text, "Imported scale factor to reverse on export"
 		Change MMD K Loop Factor: Suggest mouseover text, "Multiplier for all bones' IK iterations in Blender"
 
-	MMD Rigidbody: Suggest change to MMD Rigid Body
+properties/MMD Rigidbody: Suggest change to MMD Rigid Body
 		Name: Suggest change mouseover text, "Japanese name of rigid body"
 		Static, Dynamic, Dynamic+Bone Track: Would recommend changing names to Bone, Physics, and Physics + Bone for consistency with other applications
 		Static: mouseover text, "Rigid body's orientation completely determined by attached bone"
