@@ -129,7 +129,7 @@ When a bone entry has been selected, its corresponding bone can be rapidly selec
 
 	3. Morph Tools
 	
-Morph Tools allows you to edit the MMD specific paramters of morphs.  Blender respects only vertex morphs, in the form of shape keys (see below).  However, morph parameters should be preserved through import-export cycles, and can be edited from this panel.
+Morph Tools allows you to edit the MMD specific paramters of morphs.  Blender respects only vertex morphs, in the form of shape keys (see below).  However, morph parameters should be preserved through import-export cycles, and can be edited from this panel.  If a morph is not yet placed in the display panel, an 'i' icon will be displayed to the right of the morph in the topmost panel of Morph Tools.
 
 	4. Rigid Bodies
 	
@@ -221,7 +221,7 @@ This allows you to specify the folder where shared toons are stored so that they
 
 	2. Base Texture Folder
 	
-If specified, Blender will look in this folder for any textures for imported models, allowing you to more easily maintain textures for use with multiple models.
+When a Base Texture Folder has been specified, mmd_tools will eliminate this part of the path from texture paths that it writes to exported models and the textures that it exports with those models.  For example, if C:/texture has been specified as the Base Texture Folder, C:/texture/sphere/starry.spa will be exported as [base directory]/sphere/starry.spa, relative to the model and export directory.
 
 L. Known Issues and Common Problems
 
