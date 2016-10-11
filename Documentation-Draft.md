@@ -4,7 +4,7 @@
 
 #Installation
 
-To install MMD Tools to Blender 2.78, copy the mmd_tools folder to Blender\2.78\scripts\addons, then enable MMD Tools in Blender from the Add-ons tab of the User Preferences dialog.
+To install MMD Tools to Blender 2.78, copy the mmd_tools folder to **\Blender\2.78\scripts\addons**, then enable MMD Tools in Blender from the Add-ons tab of the User Preferences dialog.
 
 On installation, mmd_tools and mmd_utils tabs will become available from the Tool panel, MMD Display and MMD Shading subsections will appear on the Properties shelf, MMD Material and MMD Texture subsections will open for the Materials section of the Properties window, and a MMD Model Information subsection will open for the Object section of the Properties window.  When a joint or rigid body is selected, additional subsections will open in the Object tab of the Properties window.
 
@@ -32,7 +32,7 @@ Imported models are stored as a single object by default.  To rapidly separate e
 		
 This will locate any meshes not part of an MMD-style model and attach them to the last material in the selected imported model.  To use this, select any part of any MMD-style model and *Attach Meshes to Model*.  There's no need to select any of the new meshes you wish to attach.  Meshes already part of an MMD-style model will not be affected (for instance, if you have imported two separate models into a single Blender scene.)
 
-If you are attaching to an MMD-style model that contains meshes, you may instead select the mesh you wish to attach and the model to which you desire it attached, then join those objects (ctrl J).
+If you are attaching to an MMD-style model that contains meshes, you may instead select the mesh you wish to attach and the model to which you desire it attached, then join those objects (ctrl-J).
 
 ###Apply and Clean Bone Constraints
 		
@@ -46,73 +46,73 @@ Just as with bones, physics are handled differently by MMD and Blender.  Use *Bu
 		
 Imports a model intended for use with MMD (.pmx or .pmd) into Blender.
 		
-1. *Mesh/Armature/Physics/Display/Morphs*
+1. **Mesh/Armature/Physics/Display/Morphs**
 			
 By disabling any of these buttons you can limit which elements of a model are imported into Blender.  By default, all elements are imported.
 
-2. *Scale*
+2. **Scale**
 			
 Applies a scale (centered on the origin) to all elements of the model.  Smaller numbers lead to smaller imported models.  *Scale* will be saved, by model, in Properties/Object/MMD Model information and automatically reversed on any export.  Default value is 0.2.
 
-3. *Clean Model*
+3. **Clean Model**
 			
 When checked, mmd_tools will attempt to repair invalid faces and vertices upon import.  It is nevertheless recommended that you validate and, if necessary, repair any model prior to importing into Blender.
 
-4. *Rename Bones*
+4. **Rename Bones**
 			
 This will rename bones that use the standard MMD right/left nomenclature into a system that Blender can recognize, permitting appropriate mirroring.  (The export script will automatically revert names from saved versions.)
 
-5. *Use MIP maps for UV textures*
+5. **Use MIP maps for UV textures**
 			
 When checked, mmd_tools will generate mip-maps for the model's main texture.  The method for generating mip-maps can lead to artifacts, and so you may wish to disable this.
 
-6. *Influence of .sph and .spa textures*
+6. **Influence of .sph and .spa textures**
 			
 These will reduce the influence of attached sphere textures, lightening multiplicative spheres and darkening additive spheres as the influence is reduced.  This is the same as reducing the diffuse color under the influence subsection of the specific texture in the Properties window.  This will not affect exports of the imported model.
 
-7. *Log level and create log file*
+7. **Log level and create log file**
 			
 Specifies the verbosity of feedback from importing.  If enabled, the log file will be written to the same directory as the model being imported, in the format *[model file name]*.mmd_tools.import.log .
 
 ###Export Model
 		
-1. *Copy Textures*
+1. **Copy Textures**
 			
 If enabled, any texture images referenced by the model will be written to the appropriate directory, relative to the exported model.  Existing files will be overwritten.  Even if a *Base Texture Folder* has been specified (below), textures will never be written to that folder, but only to the appropriate directory for the model based on its export path.
 
-2. *Sort Materials*
+2. **Sort Materials**
 	
 When *Sort Materials* is enabled, mmd_tools will attempt to re-order your materials in a way least likely to cause transparency problems.  It does not take vertex or material morphs into account, and is less reliable than specifying a particular order via the *Material Sorter* (below).
 
-3. *Sort Vertices*
+3. **Sort Vertices**
 			
 By default, mmd_tools does not pay attention to vertex order, and may export vertices in any order that it deems fit.  This may affect some effects used via MME.  To write vertices in the original order from an imported file, enable *Custom*.  To write vertices in an order sorted by Blender, enable *Blender*.
 
-4. *Log Level*
+4. **Log Level**
 			
 As with importing a model.  If enabled, a log file will be written to the destination directory.
 
 ###Import Motion
 	
-Allows you to load a .vmd file as a set of animation keyframes into Blender.  To load an animation, begin by selecting a valid MMD model, such as one that has been imported, by selecting the base parent object from the Outliner (see below).  Then *Import Motion*.
+Allows you to load a **.vmd** file as a set of animation keyframes into Blender.  To load an animation, begin by selecting a valid MMD model, such as one that has been imported, by selecting the base parent object from the Outliner (see below).  Then *Import Motion*.
 
-Motions can also be imported onto Camera objects.  This will convert them to MMD Camera objects.  Select a Camera object (the main parent), then *Import Motion*, selecting an appropriate .vmd.  Import options are the same as when importing an animation onto a model.
+Motions can also be imported onto Camera objects.  This will convert them to MMD Camera objects.  Select a Camera object (the main parent), then *Import Motion*, selecting an appropriate **.vmd**.  Import options are the same as when importing an animation onto a model.
 
-1. *Scale*
+1. **Scale**
 			
 *Scale* will be applied to any bone movement.  Smaller numbers create smaller movements.  It's recommended to use the same scale with which a model has been imported.
 
-2. *Margin*
+2. **Margin**
 	
-If a Margin is specified, a number of empty frames (equal to the *Margin*) will be inserted at the beginning of the animation, before the initial, imported keyframe.
+If a *Margin* is specified, a number of empty frames (equal to the *Margin*) will be inserted at the beginning of the animation, before the initial, imported keyframe.
 
-3. *Bone Map*
+3. **Bone Map**
 	
-*Bone Map* determines how bones specified in a .vmd will be mapped onto an armature.  With *Renamed Bones*, the motions bone identifiers will be renamed on import in the same manner as for models imported with *Rename Bones* (above), then applied based on the model's bone names in Blender.  With *PMX*, the motion's bone names will be checked against the model's stored bone names, rather than Blender's displayed bone names.  With *Blender*, the motion's bone names will be checked against the actual names of bones used in Blender.
+*Bone Map* determines how bones specified in a **.vmd** will be mapped onto an armature.  With *Renamed Bones*, the motions bone identifiers will be renamed on import in the same manner as for models imported with *Rename Bones* (above), then applied based on the model's bone names in Blender.  With *PMX*, the motion's bone names will be checked against the model's stored bone names, rather than Blender's displayed bone names.  With *Blender*, the motion's bone names will be checked against the actual names of bones used in Blender.
 
-4. *Update Scene Settings*
+4. **Update Scene Settings**
 	
-If enabled, this will tell Blender to use a 30 frame per second rate.  The frame range will also be expanded as necessary to include the complete imported motion.
+If enabled, this will tell Blender to use 30 frames per second.  The frame range will also be expanded as necessary to include the complete imported motion.
 
 ###Export Motion
 
@@ -126,7 +126,7 @@ When a bone entry has been selected, its corresponding bone can be rapidly selec
 
 ##Morph Tools
 	
-Morph Tools allows you to edit the MMD specific paramters of morphs.  Blender respects only vertex morphs, in the form of shape keys (see below).  However, morph parameters should be preserved through import-export cycles, and can be edited from this panel.  If a morph is not yet placed in the display panel, an 'i' icon will be displayed to the right of the morph in the topmost panel of *Morph Tools*.
+Morph Tools allows you to edit the MMD specific paramters of morphs.  Blender respects only vertex morphs, in the form of shape keys (see below).  However, morph parameters should be preserved through import-export cycles, and can be edited from this panel.  If a morph is not yet placed in the display panel, an **i** icon will be displayed to the right of the morph in the topmost panel of *Morph Tools*.
 
 ##Rigid Bodies
 	
@@ -148,7 +148,6 @@ For situations where it is important (generally having to do with transparency),
 
 #Properties Window
 ##Materials
-
 ###MMD Material
 	
 Using the information in the *MMD Material* subsection of the Material tab of the Properties window, you may alter any of the material parameters used by MMD.  Note that while changing any of these will affect both the Blender render and any exported model, changing Blender specific alternatives will affect only the Blender render, but not any exported model.  For example, changing the *Specular Color* field of *MMD Material* will change Blender's specular highlights (in the Specular field of the Specular subsection), but changing Blender's Specular will not change the *Specular Color* in *MMD Material*.  *Edge Line* is not implemented in Blender rendering by mmd_tools, but edge related changes made in the *MMD Material* subsection will affect exported models.
@@ -172,10 +171,9 @@ Contains information regarding rigid body objects, built or unbuilt.  As with *M
 Contains information regarding joint objects.  As with *MMD Materials*, changes made in this subsection will affect Blender's physics, but changes made in Blender's physics elsewhere will not affect this subsection, and will not export with a model.
 
 ##Modifiers and Vertex Groups
-
 ###mmd_bone_order_override
 	
-Due to the different ways that Blender and MMD handle bones, bone order is of little importance to Blender, but of potentially large importance to MMD.  In order to preserve bone order through import/export cycles, imported models are generated with the *mmd_bone_order_override* modifier.  So long as this modifier exists, unapplied, to even a single object contained in the model, mmd_tools will use this on export to restore bone order, to the extent allowed by edits made in Blender.
+Due to the different ways that Blender and MMD handle bones, bone order is of little importance to Blender but of potentially large importance to MMD.  In order to preserve bone order through import/export cycles, imported models are generated with the *mmd_bone_order_override* modifier.  So long as this modifier exists unapplied on even a single object contained in the model, mmd_tools will use this on export to restore bone order, to the extent allowed by edits made in Blender.
 
 If bone order is unimportant for your model, you may safely delete or apply this modifier.
 
@@ -191,13 +189,13 @@ mmd_tools keeps track of imported vertex order via the *mmd_vertex_order* vertex
 
 MMD's vertex morphs are represented by Blender's shape keys.  New shape keys that are created within Blender will be exported as vertex morphs.  These morphs will be exported to morph group 4 (lower right).  Newly created shapekeys will not be available as morphs to functions like *Display Items* (above) until they have been exported to an MMD format and then re-imported.
 
-All models require a Basis shapekey to properly export into the .pmx format.  If your mesh does not possess a Basis, one can easily be created from the Shape Keys subsection of the Data tab of the Properties window, with a mesh selected.  Hit the + button to create a new shape key; if none yet exist, this will be created as the Basis key.  (This is most frequently necessary when shape keys have been deleted in order to apply modifiers.)
+All models require a **Basis** shapekey to properly export into the .pmx format.  If your mesh does not possess a Basis, one can easily be created from the Shape Keys subsection of the Data tab of the Properties window, with a mesh selected.  Hit the **+** button to create a new shape key; if none yet exist, this will be created as the Basis key.  (This is most frequently necessary when shape keys have been deleted in order to apply modifiers.)
 
 #Outliner
 
-Understanding the hierarchy with which mmd_tools imports models can be important.  Models with an improper hierarchy may not export or animate properly.
+Understanding the hierarchy with which mmd_tools imports and creates models can be important.  Models with an improper hierarchy may not export or animate properly.
 
-Each model consists of a single base parent object which contains model_arm, joints, rigidbodies, and sometimes temporary children.  Joints and rigidbodies contain children holding MMD relevant (unbuilt) data for each.  When rigid bodies are built (above), the main parent and the temporary child are populated with Blender-friendly objects that enable physics.  By default, joints and rigidbodies groups are not displayed in the preview; these objects can be viewed by clicking the eye (preview) icon to the right of each on the Outliner panel.
+Each model consists of a single base parent object which contains *[modelname]*_arm, joints, rigidbodies, and sometimes temporary children.  Joints and rigidbodies contain children holding MMD relevant (unbuilt) data for each.  When rigid bodies are built (above), the main parent and the temporary child are populated with Blender-friendly objects that enable physics.  By default, joints and rigidbodies groups are not displayed in the preview; these objects can be viewed by clicking the eye (preview) icon to the right of each on the Outliner panel.
 
 *[Modelname]*_arm contains mesh, bone, modifier, and vertex group data.  By default, *[modelname]*_arm is hidden, while its child *[modelname]*_mesh is displayed in the preview.  Bones can be viewed by unhiding *[modelname]*_arm, and are contained in a nested hierarchy within the Pose child of *[modelname]*_arm.  *[Modelname]*_mesh is another child of *[modelname]*_arm which contains object modifiers, vertex groups, and all meshes, organized by material.  These meshes are in the *[modelname]* child of *[modelname]*_mesh.  Each mesh (material) also has texture image data as a child.
 
@@ -223,7 +221,6 @@ This allows you to specify the folder where shared toons are stored so that they
 When a *Base Texture Folder* has been specified, mmd_tools will eliminate this part of the path from texture paths that it writes to exported models and the textures that it exports with those models.  For example, if C:/texture has been specified as the Base Texture Folder, C:/texture/sphere/starry.spa will be exported as /sphere/starry.spa, relative to the model and export directory.
 
 #Known Issues and Common Problems
-
 ##SDEF
 	
 mmd_tools does not respect SDEF deformation methods.  Any SDEF vertices will be converted to BDEF2 deformation upon import.  This will persist through export.  If you need SDEF deformation, it's recommended that you separate SDEF vertices into new materials to more easily restore SDEF deformation following export.  If you need alternate centers for SDEF deformation, you may want to place markers of some sort on these centers to more easily shift bones and place these centers.
@@ -280,7 +277,7 @@ Lat models are designed for a very cartoonish look through the use of multiple t
 
 ##Shared Toons
 	
-In order to properly render shared toons (represented by Toon01.bmp through Toon09.bmp in typical MMD models), it's necessary to make changes to User Preferences.
+In order to properly render shared toons (represented by **Toon01.bmp** through **Toon09.bmp** in typical MMD models), it's necessary to make changes to User Preferences.
 
 ##Improper display of Japanese language
 	
