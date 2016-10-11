@@ -8,7 +8,7 @@ To install MMD Tools to Blender 2.78, copy the mmd_tools folder to Blender\2.78\
 
 On installation, mmd_tools and mmd_utils tabs will become available from the Tool panel, MMD Display and MMD Shading subsections will appear on the Properties shelf, MMD Material and MMD Texture subsections will open for the Materials section of the Properties window, and a MMD Model Information subsection will open for the Object section of the Properties window.  When a joint or rigid body is selected, additional subsections will open in the Object tab of the Properties window.
 
-#mmd_tools
+#mmd_tools Toolshelf Tab
 
 ##Operator
 	
@@ -136,7 +136,7 @@ This subsection provides a list of rigid bodies contained in the selected model.
 	
 This subsection provides a list of joints contained in the selected model.  They can be rapidly selected from this panel.
 
-#mmd_utils
+#mmd_utils Toolshelf Tab
 
 ##Material Sorter
 	
