@@ -76,7 +76,7 @@ Specifies the verbosity of feedback from importing.  If enabled, the log file wi
 
 ###Export Model
 		
-####Copy Textures**
+####Copy Textures
 			
 If enabled, any texture images referenced by the model will be written to the appropriate directory, relative to the exported model.  Existing files will be overwritten.  Even if a *Base Texture Folder* has been specified (below), textures will never be written to that folder, but only to the appropriate directory for the model based on its export path.
 
