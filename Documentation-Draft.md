@@ -46,49 +46,49 @@ Just as with bones, physics are handled differently by MMD and Blender.  Use *Bu
 		
 Imports a model intended for use with MMD (.pmx or .pmd) into Blender.
 		
-1. **Mesh/Armature/Physics/Display/Morphs**
+####Mesh/Armature/Physics/Display/Morphs
 			
 By disabling any of these buttons you can limit which elements of a model are imported into Blender.  By default, all elements are imported.
 
-2. **Scale**
+####Scale
 			
 Applies a scale (centered on the origin) to all elements of the model.  Smaller numbers lead to smaller imported models.  *Scale* will be saved, by model, in Properties/Object/MMD Model information and automatically reversed on any export.  Default value is 0.2.
 
-3. **Clean Model**
+####Clean Model
 			
 When checked, mmd_tools will attempt to repair invalid faces and vertices upon import.  It is nevertheless recommended that you validate and, if necessary, repair any model prior to importing into Blender.
 
-4. **Rename Bones**
+####Rename Bones
 			
 This will rename bones that use the standard MMD right/left nomenclature into a system that Blender can recognize, permitting appropriate mirroring.  (The export script will automatically revert names from saved versions.)
 
-5. **Use MIP maps for UV textures**
+####Use MIP maps for UV textures
 			
 When checked, mmd_tools will generate mip-maps for the model's main texture.  The method for generating mip-maps can lead to artifacts, and so you may wish to disable this.
 
-6. **Influence of .sph and .spa textures**
+####Influence of .sph and .spa textures
 			
 These will reduce the influence of attached sphere textures, lightening multiplicative spheres and darkening additive spheres as the influence is reduced.  This is the same as reducing the diffuse color under the influence subsection of the specific texture in the Properties window.  This will not affect exports of the imported model.
 
-7. **Log level and create log file**
+####Log level and create log file
 			
 Specifies the verbosity of feedback from importing.  If enabled, the log file will be written to the same directory as the model being imported, in the format *[model file name]*.mmd_tools.import.log .
 
 ###Export Model
 		
-1. **Copy Textures**
+####Copy Textures**
 			
 If enabled, any texture images referenced by the model will be written to the appropriate directory, relative to the exported model.  Existing files will be overwritten.  Even if a *Base Texture Folder* has been specified (below), textures will never be written to that folder, but only to the appropriate directory for the model based on its export path.
 
-2. **Sort Materials**
+####Sort Materials
 	
 When *Sort Materials* is enabled, mmd_tools will attempt to re-order your materials in a way least likely to cause transparency problems.  It does not take vertex or material morphs into account, and is less reliable than specifying a particular order via the *Material Sorter* (below).
 
-3. **Sort Vertices**
+####Sort Vertices
 			
 By default, mmd_tools does not pay attention to vertex order, and may export vertices in any order that it deems fit.  This may affect some effects used via MME.  To write vertices in the original order from an imported file, enable *Custom*.  To write vertices in an order sorted by Blender, enable *Blender*.
 
-4. **Log Level**
+####Log Level
 			
 As with importing a model.  If enabled, a log file will be written to the destination directory.
 
@@ -98,19 +98,19 @@ Allows you to load a **.vmd** file as a set of animation keyframes into Blender.
 
 Motions can also be imported onto Camera objects.  This will convert them to MMD Camera objects.  Select a Camera object (the main parent), then *Import Motion*, selecting an appropriate **.vmd**.  Import options are the same as when importing an animation onto a model.
 
-1. **Scale**
+####Scale
 			
 *Scale* will be applied to any bone movement.  Smaller numbers create smaller movements.  It's recommended to use the same scale with which a model has been imported.
 
-2. **Margin**
+####Margin
 	
 If a *Margin* is specified, a number of empty frames (equal to the *Margin*) will be inserted at the beginning of the animation, before the initial, imported keyframe.
 
-3. **Bone Map**
+####Bone Map
 	
 *Bone Map* determines how bones specified in a **.vmd** will be mapped onto an armature.  With *Renamed Bones*, the motions bone identifiers will be renamed on import in the same manner as for models imported with *Rename Bones* (above), then applied based on the model's bone names in Blender.  With *PMX*, the motion's bone names will be checked against the model's stored bone names, rather than Blender's displayed bone names.  With *Blender*, the motion's bone names will be checked against the actual names of bones used in Blender.
 
-4. **Update Scene Settings**
+####Update Scene Settings
 	
 If enabled, this will tell Blender to use 30 frames per second.  The frame range will also be expanded as necessary to include the complete imported motion.
 
