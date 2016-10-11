@@ -16,33 +16,33 @@ On installation, mmd_tools and mmd_utils tabs will become available from the Too
 		
 This creates the heirarchy structure necessary to the successful export of an MMD-style model, as well as the root bone MMD requires.  Along with *Import Model* (below), it is one of two ways to create a model understood by mmd_tools to be an MMD-style model.  It does not create any meshes.  To attach meshes to this structure, use *Attach Meshes to Model* (below).
 
-####Convert Materials for Cycles
+###Convert Materials for Cycles
 		
 Cycles is an alternate renderer for Blender that handles materials differently than the default Blender Internal rendering engine.  *Convert Materials for Cycles* will convert the material settings of a selected MMD-style model to a format appropriate to Blender Cycles.
 		
-####Separate By Materials
+###Separate By Materials
 		
 Imported models are stored as a single object by default.  To rapidly separate each material in a model into a separate object, select the model, then *Separate By Materials*.
 
-####Join Meshes
+###Join Meshes
 
 *Join Meshes* is the reverse of *Separate By Materials*.  To rejoin all objects making up an imported model, select any object belonging to that model, then *Join Meshes*.  The model will recover all objects that have ever been a part of it and join them into a single object.
 
-####Attach Meshes to Model
+###Attach Meshes to Model
 		
 This will locate any meshes not part of an MMD-style model and attach them to the last material in the selected imported model.  To use this, select any part of any MMD-style model and *Attach Meshes to Model*.  There's no need to select any of the new meshes you wish to attach.  Meshes already part of an MMD-style model will not be affected (for instance, if you have imported two separate models into a single Blender scene.)
 
 If you are attaching to an MMD-style model that contains meshes, you may instead select the mesh you wish to attach and the model to which you desire it attached, then join those objects (ctrl J).
 
-####Apply and Clean Bone Constraints
+###Apply and Clean Bone Constraints
 		
 MMD and Blender handle bone appends in different ways.  To translate between these, use *Apply* to translate appends into a form usable by Blender or *Clean* to translate appends into a form usable by MMD.  Bones will be cleaned automatically upon export.
 
-####Build and Clean Rigid Body
+###Build and Clean Rigid Body
 
 Just as with bones, physics are handled differently by MMD and Blender.  Use *Build* to translate physics information into a form usable by Blender and *Clean* to translate physics information into a form usable by MMD.  Built physics can reduce performance significantly.  It's recommended to only build rigids when necessary-- generally, immediately prior to rendering.
 
-####Import Model
+###Import Model
 		
 Imports a model intended for use with MMD (.pmx or .pmd) into Blender.
 		
@@ -74,7 +74,7 @@ These will reduce the influence of attached sphere textures, lightening multipli
 			
 Specifies the verbosity of feedback from importing.  If enabled, the log file will be written to the same directory as the model being imported, in the format *[model file name]*.mmd_tools.import.log .
 
-####Export Model
+###Export Model
 		
 1. *Copy Textures*
 			
@@ -92,7 +92,7 @@ By default, mmd_tools does not pay attention to vertex order, and may export ver
 			
 As with importing a model.  If enabled, a log file will be written to the destination directory.
 
-####Import Motion
+###Import Motion
 	
 Allows you to load a .vmd file as a set of animation keyframes into Blender.  To load an animation, begin by selecting a valid MMD model, such as one that has been imported, by selecting the base parent object from the Outliner (see below).  Then *Import Motion*.
 
@@ -114,7 +114,7 @@ If a Margin is specified, a number of empty frames (equal to the *Margin*) will 
 	
 If enabled, this will tell Blender to use a 30 frame per second rate.  The frame range will also be expanded as necessary to include the complete imported motion.
 
-####Export Motion
+###Export Motion
 
 This feature is not yet implemented.
 
