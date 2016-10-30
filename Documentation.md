@@ -24,6 +24,10 @@ Cycles is an alternate renderer for Blender that handles materials differently t
 		
 Imported models are stored as a single object by default.  To rapidly separate each material in a model into a separate object, select the model, then *Separate By Materials*.
 
+####Clean Shapekeys
+
+If enabled, shapekeys will be removed from any meshes no longer affected by those shapekeys in order to prevent some issues with Blender's corruption of vertex morph data.
+
 ###Join Meshes
 
 *Join Meshes* is the reverse of *Separate By Materials*.  To rejoin all objects making up an imported model, select any object belonging to that model, then *Join Meshes*.  The model will recover all objects that have ever been a part of it and join them into a single object.
@@ -191,6 +195,8 @@ MMD's vertex morphs are represented by Blender's shape keys.  New shape keys tha
 
 All models require a **Basis** shapekey to properly export into the .pmx format.  If your mesh does not possess a Basis, one can easily be created from the Shape Keys subsection of the Data tab of the Properties window, with a mesh selected.  Hit the **+** button to create a new shape key; if none yet exist, this will be created as the Basis key.  (This is most frequently necessary when shape keys have been deleted in order to apply modifiers.)
 
+There are 3 shape keys created by mmd_tools to preserve SDEF information.  While Blender does not respect SDEF deformation itself, mmd_tools will use these shape keys to preserve SDEF through import/export cycles.  Any bones moved in Blender will not update SDEF information; you will need to update SDEF centers in an application like PMXE instead.
+
 #Outliner
 
 Understanding the hierarchy with which mmd_tools imports and creates models can be important.  Models with an improper hierarchy may not export or animate properly.
@@ -221,9 +227,6 @@ This allows you to specify the folder where shared toons are stored so that they
 When a *Base Texture Folder* has been specified, mmd_tools will eliminate this part of the path from texture paths that it writes to exported models and the textures that it exports with those models.  For example, if C:/texture has been specified as the Base Texture Folder, C:/texture/sphere/starry.spa will be exported as /sphere/starry.spa, relative to the model and export directory.
 
 #Known Issues and Common Problems
-##SDEF
-	
-mmd_tools does not respect SDEF deformation methods.  Any SDEF vertices will be converted to BDEF2 deformation upon import.  This will persist through export.  If you need SDEF deformation, it's recommended that you separate SDEF vertices into new materials to more easily restore SDEF deformation following export.  If you need alternate centers for SDEF deformation, you may want to place markers of some sort on these centers to more easily shift bones and place these centers.
 
 ##Texture Export
 	
@@ -258,10 +261,6 @@ One of the major advantages of editing MMD models in Blender is the ease with wh
 It is easy to create a vertex in Blender that is weighted to more than four bones, but MMD is limited to BDEF4.  When mmd_tools encounters a vertex weighted to more than four bones, it drops the least influential, then renormalizes, but this renormalization may lead to problems.  Before exporting, it's recommended that you use the Limit Total tool from the Weight Tools subsection of the Tools tab of the Weight Painting toolbar, limiting yourself to 6 vertex groups.  Keep in mind the additional vertex groups of *mmd_edge_scale* and *mmd_vertex_order*.  The default locking of these groups will not prevent them from counting toward the limited total.  If you have deleted one or both of these vertex groups, adjust your limit appropriately.
 
 It's also easy to create weights that are not normalized in Blender.  Although mmd_tools should now renormalize these weights properly, provided that vertex groups are appropriately limited, you may wish to normalize them manually.  Unfortunately, the default locking of *mmd_edge_scale* and *mmd_vertex_order* will not prevent them from factoring into the Normalize All tool (accessed from Weight Tools subsection of the Tools tab in Weight Painting mode) in Blender 2.77.  If you need to normalize weights in Blender, you will need to delete these two vertex groups.
-
-##Shape Keys
-
-When dealing with multiple meshes that are separated and rejoined, as is frequent when editing an MMD model, Blender may create data for merged shape keys.  This can break your morph, as a merged material seems to explode when the morph is applied.  These morphs can usually be saved by determining which meshes it has inappropriately affected and deleting it from those meshes.  This can be done in Blender, with separated materials, or it can be done in applications like PMXE, either by editing the morph (masking by material, then initializing vertices), or by separating materials into a different file, deleting the morph, and re-importing them.
 
 ##Rigid Body Animation
 
