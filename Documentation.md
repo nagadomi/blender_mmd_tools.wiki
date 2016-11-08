@@ -1,6 +1,6 @@
 #mmd_tools
 
-**MMD Tools** is a blender addon for importing and exporting model or motion data related to MikuMikuDance.  As it is under ongoing development as of writing (10 October 2016), it is recommended that you download the dev_branch of mmd_tools, available at https://github.com/powroupi/blender_mmd_tools/archive/dev_test.zip .
+**MMD Tools** is a blender addon for importing and exporting model or motion data related to MikuMikuDance.  As it is under ongoing development as of writing (8 November 2016), it is recommended that you download the dev_branch of mmd_tools, available at https://github.com/powroupi/blender_mmd_tools/archive/dev_test.zip .
 
 #Installation
 
