@@ -120,7 +120,13 @@ If enabled, this will tell Blender to use 30 frames per second.  The frame range
 
 ###Export Motion
 
-This feature is not yet implemented.
+Basic support for exporting motions is now available. Currently, it can export bone animation, shape key animation, and camera animation, but lamp, self shadow, and other vmd specific animations are not supported yet. Also keep in mind these notes/issues:
+
+* Support f-curves only, drivers or NLA tracks are not supported. You may bake the animation to a new action if you want to export a final animation.
+* The interpolations of bone rotation and camera rotation may not look right, since MMD use the same interpolation for all channels of rotation (x, y, z, w).
+* In blender, select root empty object to export model animation (bone and shape key), select armature object to export bone animation only, select mesh object to export shape key animation only, select MMD camera object to export camera animation. And only active object's animation will be exported.
+* Bone names are limited to 15 bytes (about 7 words of unicode character), there is no error message, just remember to keep bone names short.
+
 
 ##Display Items
 	
