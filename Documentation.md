@@ -4,7 +4,7 @@
 
 #Installation
 
-To install MMD Tools to Blender 2.78, copy the mmd_tools folder to **\Blender\2.78\scripts\addons**, then enable MMD Tools in Blender from the Add-ons tab of the User Preferences dialog.
+To install MMD Tools to Blender 2.78, copy the mmd_tools folder to **<Blender installation path>\2.78\scripts\addons**, then enable MMD Tools in Blender from the Add-ons tab of the User Preferences dialog. For other versions the version number directory will vary according to that version (E.g. in 2.73 the path will be **<Blender installation path>\2.73\scripts\addons**)
 
 On installation, mmd_tools and mmd_utils tabs will become available from the Tool panel, MMD Display and MMD Shading subsections will appear on the Properties shelf, MMD Material and MMD Texture subsections will open for the Materials section of the Properties window, and a MMD Model Information subsection will open for the Object section of the Properties window.  When a joint or rigid body is selected, additional subsections will open in the Object tab of the Properties window.
 
