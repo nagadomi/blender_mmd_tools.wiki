@@ -172,11 +172,11 @@ The *MMD Texture* subsection of Materials allows specification of the fields and
 	
 This allows one to edit the various model-specific fields used by MMD models.  *Change MMD IK Loop Factor* applies a multiplier to the Blender iterations of all IK bones (not just those selected), and is only accessible when a bone or armature has been selected.  It will affect only animation in Blender, and not any exported model.
 
-###MMD Rigidbody
+###MMD Rigid Body
 	
 Contains information regarding rigid body objects, built or unbuilt.  As with *MMD Materials*, changes made in this subsection will affect Blender's physics, but changes made in Blender's physics elsewhere will not affect this subsection, and will not export with a model.  Some changes will take effect regardless of whether rigid bodies have been built, but some will not.  It's recommended to rebuild rigid bodies after making any changes to this subsection.
 
-###MMD Joint Tools
+###MMD Joint
 	
 Contains information regarding joint objects.  As with *MMD Materials*, changes made in this subsection will affect Blender's physics, but changes made in Blender's physics elsewhere will not affect this subsection, and will not export with a model.
 
