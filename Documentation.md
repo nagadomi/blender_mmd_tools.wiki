@@ -230,7 +230,7 @@ This allows you to specify the folder where shared toons are stored so that they
 
 ##Base Texture Folder
 	
-When a *Base Texture Folder* has been specified, mmd_tools will eliminate this part of the path from texture paths that it writes to exported models and the textures that it exports with those models.  For example, if C:/texture has been specified as the Base Texture Folder, C:/texture/sphere/starry.spa will be exported as /sphere/starry.spa, relative to the model and export directory.
+When a *Base Texture Folder* has been specified, mmd_tools will be used to determine the relative path of the textures of the exported models (the base folder part will be removed from the path).  For example, if C:\texture has been specified as the Base Texture Folder, C:\texture\sphere\starry.spa will be exported as sphere\starry.spa, relative to the model and export directory. This allows you to customize the directory layout of the textures.
 
 #Known Issues and Common Problems
 
