@@ -287,3 +287,7 @@ In order to properly render shared toons (represented by **Toon01.bmp** through 
 ## Improper display of Japanese language
 	
 mmd_tools currently uses Japanese names for elements of MMD models, but you may need to make changes to Blender's preferences in order to properly display Japanese characters.  In order to do so, navigate to the System tab of the User Preferences dialog and enable International Fonts.
+
+## AddUV
+
+mmd_tools does not support addUV channels on MMD models.  AddUV channels will be lost on import to Blender.
