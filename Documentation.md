@@ -288,6 +288,10 @@ In order to properly render shared toons (represented by **Toon01.bmp** through 
 	
 mmd_tools currently uses Japanese names for elements of MMD models, but you may need to make changes to Blender's preferences in order to properly display Japanese characters.  In order to do so, navigate to the System tab of the User Preferences dialog and enable International Fonts.
 
+## UV Morphs
+
+mmd_tools has no ability to edit UV morphs, but it will display them properly in animations inside of Blender.  However, any editing, even separating into materials, will destroy all vertex indices in UV morphs.  If you are editing a model in Blender for use in MMD, you're advised to create any UV morphs after completing editing in Blender with a tool such as PMXE.  Alternatively, you may be able to save to .csv and load from .csv in PMXE to restore UV morphs through Blender editing cycles.
+
 ## AddUV
 
 mmd_tools does not support addUV channels on MMD models.  AddUV channels will be lost on import to Blender.
