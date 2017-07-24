@@ -56,7 +56,7 @@ By disabling any of these buttons you can limit which elements of a model are im
 
 #### Scale
 			
-Applies a scale (centered on the origin) to all elements of the model.  Smaller numbers lead to smaller imported models.  *Scale* will be saved, by model, in Properties/Object/MMD Model information and automatically reversed on any export.  Default value is 0.2.
+Applies a scale (centered on the origin) to all elements of the model.  Smaller numbers lead to smaller imported models.  *Scale* will be saved, by model, in Properties/Object/MMD Model information and automatically reversed on any export.  Default value is 1.0.
 
 #### Clean Model
 			
@@ -291,7 +291,3 @@ mmd_tools currently uses Japanese names for elements of MMD models, but you may 
 ## UV Morphs
 
 mmd_tools has no ability to edit UV morphs, but it will display them properly in animations inside of Blender.  However, any editing, even separating into materials, will destroy all vertex indices in UV morphs.  If you are editing a model in Blender for use in MMD, you're advised to create any UV morphs after completing editing in Blender with a tool such as PMXE.  Alternatively, you may be able to save to .csv and load from .csv in PMXE to restore UV morphs through Blender editing cycles.
-
-## AddUV
-
-mmd_tools does not support addUV channels on MMD models.  AddUV channels will be lost on import to Blender.
