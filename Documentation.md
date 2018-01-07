@@ -22,11 +22,7 @@ Cycles is an alternate renderer for Blender that handles materials differently t
 		
 ### Separate By Materials
 		
-Imported models are stored as a single object by default.  To rapidly separate each material in a model into a separate object, select the model, then *Separate By Materials*.
-
-#### Clean Shapekeys
-
-If enabled, shapekeys will be removed from any meshes no longer affected by those shapekeys in order to prevent some issues with Blender's corruption of vertex morph data.
+Imported models are stored as a single object by default.  To rapidly separate each material in a model into a separate object, select the model, then *Separate By Materials*.  By default, shapekeys will be removed from any meshes no longer affected by those shapekeys in order to prevent some issues with Blender's corruption of vertex morph data.
 
 ### Join Meshes
 
@@ -56,11 +52,19 @@ By disabling any of these buttons you can limit which elements of a model are im
 
 #### Scale
 			
-Applies a scale (centered on the origin) to all elements of the model.  Smaller numbers lead to smaller imported models.  *Scale* will be saved, by model, in Properties/Object/MMD Model information and automatically reversed on any export.  Default value is 1.0.
+Applies a scale (centered on the origin) to all elements of the model.  Smaller numbers lead to smaller imported models.  Default value is 1.0.
 
 #### Clean Model
 			
 When checked, mmd_tools will attempt to repair invalid faces and vertices upon import.  It is nevertheless recommended that you validate and, if necessary, repair any model prior to importing into Blender.
+
+#### Remove Doubles
+
+When checked, vertices in the same location will be merged, duplicated faces will be removed.
+
+#### Fix IK Links
+
+When checked, the bone's tail of IK links will be corrected.
 
 #### Rename Bones
 			
@@ -80,6 +84,10 @@ Specifies the verbosity of feedback from importing.  If enabled, the log file wi
 
 ### Export Model
 		
+#### Scale
+			
+Applies a scale (centered on the origin) to all elements of the model.  Smaller numbers lead to smaller exported models.  Default value is 1.0.
+
 #### Copy Textures
 			
 If enabled, any texture images referenced by the model will be written to the appropriate directory, relative to the exported model.  Existing files will be overwritten.  Even if a *Base Texture Folder* has been specified (below), textures will never be written to that folder, but only to the appropriate directory for the model based on its export path.
@@ -87,6 +95,10 @@ If enabled, any texture images referenced by the model will be written to the ap
 #### Sort Materials
 	
 When *Sort Materials* is enabled, mmd_tools will attempt to re-order your materials in a way least likely to cause transparency problems.  It does not take vertex or material morphs into account, and is less reliable than specifying a particular order via the *Material Sorter* (below).
+
+#### Visible Meshes Only
+
+When checked, the hidden/invisible meshes will not be exported.
 
 #### Sort Vertices
 			
@@ -114,13 +126,17 @@ If a *Margin* is specified, a number of empty frames (equal to the *Margin*) wil
 	
 *Bone Map* determines how bones specified in a **.vmd** will be mapped onto an armature.  With *Renamed Bones*, the motions bone identifiers will be renamed on import in the same manner as for models imported with *Rename Bones* (above), then applied based on the model's bone names in Blender.  With *PMX*, the motion's bone names will be checked against the model's stored bone names, rather than Blender's displayed bone names.  With *Blender*, the motion's bone names will be checked against the actual names of bones used in Blender.
 
+#### Treat Current Pose as Rest Pose
+
+If enabled, current model pose will be treated as its rest pose. Useful for importing T-pose based motion to A-pose based model, etc.
+
 #### Update Scene Settings
 	
 If enabled, this will tell Blender to use 30 frames per second.  The frame range will also be expanded as necessary to include the complete imported motion.
 
 ### Export Motion
 
-Basic support for exporting motions is now available. Currently, it can export bone animation, shape key animation, and camera animation, but lamp, self shadow, and other vmd specific animations are not supported yet. Also keep in mind these notes/issues:
+Basic support for exporting motions is now available. Currently, it can export bone animation, shape key animation, and camera/lamp animation, but self shadow, and other vmd specific animations are not supported yet. Also keep in mind these notes/issues:
 
 * Support f-curves only, drivers or NLA tracks are not supported. You may bake the animation to a new action if you want to export a final animation.
 * The interpolations of bone rotation and camera rotation may not look right, since MMD use the same interpolation for all channels of rotation (x, y, z, w).
@@ -231,6 +247,10 @@ This allows you to specify the folder where shared toons are stored so that they
 ## Base Texture Folder
 	
 When a *Base Texture Folder* has been specified, mmd_tools will be used to determine the relative path of the textures of the exported models (the base folder part will be removed from the path).  For example, if C:\texture has been specified as the Base Texture Folder, C:\texture\sphere\starry.spa will be exported as sphere\starry.spa, relative to the model and export directory. This allows you to customize the directory layout of the textures.
+
+## Dictionary Folder
+
+This allows you to specify the folder where csv dictionaries are located so that you can use custom dictionary instead of internal dictionary to translate names.
 
 # Known Issues and Common Problems
 
