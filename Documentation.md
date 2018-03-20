@@ -219,6 +219,8 @@ All models require a **Basis** shapekey to properly export into the .pmx format.
 
 There are 3 shape keys created by mmd_tools to preserve SDEF information.  While Blender does not respect SDEF deformation itself, mmd_tools will use these shape keys to preserve SDEF through import/export cycles.  Any bones moved in Blender will not update SDEF information; you will need to update SDEF centers in an application like PMXE instead.
 
+At this time, the only support mmd_tools provides for other kinds of morphs (bone morphs, material morphs, etc.) is through the editing panels on the toolbar.  These morphs are not linked to the appropriate properties for imported models, and imported animations will not create registrations for any morphs other than vertex morphs.
+
 # Outliner
 
 Understanding the hierarchy with which mmd_tools imports and creates models can be important.  Models with an improper hierarchy may not export or animate properly.
@@ -315,3 +317,7 @@ mmd_tools has no ability to edit UV morphs, but it will display them properly in
 ## Rigify
 
 mmd_tools creates custom bone properties that can cause errors when generating a rig from a Metarig with the Rigify add-on.  To prevent errors, please disable mmd_tools whenever using Rigify.
+
+## Registering frames for morphs other than vertex morphs
+
+mmd_tools will register frames for morphs from imported animation if and only if a shapekey named appropriately is present.  If you would like to register frames for other kinds of morphs and create your own drivers, consider creating appropriately named shapekeys-- perhaps just copies of the basis shapekey-- in order to capture these registrations.  For information on using shapekey registrations in drivers for other properties, see https://blender.stackexchange.com/questions/42390/how-can-i-set-a-shape-key-value-to-be-a-drivers-variable .
