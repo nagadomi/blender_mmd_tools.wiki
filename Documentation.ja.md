@@ -1,182 +1,375 @@
 # mmd_tools
 
+<!--
 **MMD Tools** is a blender addon for importing and exporting model or motion data related to MikuMikuDance.  As it is under ongoing development as of writing (8 November 2016), it is recommended that you download the dev_branch of mmd_tools, available at https://github.com/powroupi/blender_mmd_tools/archive/dev_test.zip .
+-->
 
-# Installation
+**MMD Tools** はMikuMikuDance関連のモデルとモーションデータをインポート/エクスポートするためのBlenderアドオンです。このアドンは開発中であり、現在(2016/11/08)も開発は進んでいます。mmd_toolsの開発ブランチからのダウンロードを推奨します。
+以下のURLから利用できます。
+https://github.com/powroupi/blendermmdtools/archive/dev_test.zip 
 
+# インストール
+
+<!--
 To install MMD Tools to Blender 2.78, copy the "mmd_tools" folder, contained inside the blender_mmd_tools folder, to **<Blender installation path>\2.78\scripts\addons**, then enable MMD Tools in Blender from the Add-ons tab of the User Preferences dialog. For other versions the version number directory will vary according to that version (E.g. in 2.73 the path will be **<Blender installation path>\2.73\scripts\addons**)
 
 On installation, mmd_tools and mmd_utils tabs will become available from the Tool panel, MMD Display and MMD Shading subsections will appear on the Properties shelf, MMD Material and MMD Texture subsections will open for the Materials section of the Properties window, and a MMD Model Information subsection will open for the Object section of the Properties window.  When a joint or rigid body is selected, additional subsections will open in the Object tab of the Properties window.
+-->
 
-# mmd_tools Toolshelf Tab
+MMD ToolsをBlender 2.78にインストールするには、blender\_mmd\_toolsの下にあるmmd\_toolsフォルダを**<Blender installation path>\2.78\scripts\addons**フォルダにコピーしてください。その後、Blenderのユーザー設定ダイアログにあるアドオンタブからMMD Toolsを有効にしてください。他のBlenderのバージョンでは、バージョン番号のディレクトリ名はそのバージョによって異なります。(例えば、2.73では**<Blender installation path>\2.73\scripts\addons**になるでしょう。
 
-## Operator
+インストールに成功すると、ツールパネルにmmd\_toolsとmmd\_utilsタブが表示され、MMD DisplayとMMD Shardingサブセクションがプロパティシェルフ画面に表示され、MMD MaterialとMMD Textureサブセクションがプロパティウィンドウのマテリアルタブに表示されます。またMMD Model Informationサブセクションがプロパティウィンドウのオブジェクトタブに表示されます。ジョイントまたは剛体を選択したときには、追加のサブセクションがプロパティウィンドウのオブジェクトタブに表示されます。
+
+# mmd_tools ツールシェルフ タブ
+
+## 操作
 	
-### Create Model
-		
+### Create Model / 新規モデル作成
+
+<!--
 This creates the heirarchy structure necessary to the successful export of an MMD-style model, as well as the root bone MMD requires.  Along with *Import Model* (below), it is one of two ways to create a model understood by mmd_tools to be an MMD-style model.  It does not create any meshes.  To attach meshes to this structure, use *Attach Meshes to Model* (below).
+-->
 
-### Convert Materials for Cycles
-		
+このボタンは、MMD形式のモデルを正常にエクスポートするのに必要な階層構造、必須となる全ての親ボーンを作成します。Import Model(下記)とともにこれはmmd\_toolsが認識できるMMD形式のモデルを作成する方法のひとつです。この機能ではメッシュは作成されません。この構造にメッシュを追加するには、Attach Meshes to Model(下記)を使用します。
+
+### Convert Materials for Cycles / Cycles用にマテリアルを変換
+
+<!--
 Cycles is an alternate renderer for Blender that handles materials differently than the default Blender Internal rendering engine.  *Convert Materials for Cycles* will convert the material settings of a selected MMD-style model to a format appropriate to Blender Cycles.
-		
-### Separate By Materials
-		
+-->
+
+Cyclesは、Blenderの内部レンダリングエンジンとは異なるマテリアルを扱える代替のレンダリングエンジンです。*Convert Materials for Cycles*ボタンは、選択中のMMD形式モデルの材質設定をCyclesで扱える形式に変換します。
+
+### Separate By Materials / マテリアルで分割
+
+<!--
 Imported models are stored as a single object by default.  To rapidly separate each material in a model into a separate object, select the model, then *Separate By Materials*.  By default, shapekeys will be removed from any meshes no longer affected by those shapekeys in order to prevent some issues with Blender's corruption of vertex morph data.
+-->
 
-### Join Meshes
+インポートされたモデルは、初期状態ではひとつのオブジェクトになっています。モデルの材質ごとにオブジェクトに分割するには、モデルを選択し*Separate By Materials*を実行します。
+デフォルトでは、Blenderの頂点モーフデータが壊れる問題を防ぐために、シェイプキー（モーフ）は、シェイプキーの影響を受けなくなったメッシュからは削除されます。
 
+### Join Meshes / メッシュ統合
+
+<!--
 *Join Meshes* is the reverse of *Separate By Materials*.  To rejoin all objects making up an imported model, select any object belonging to that model, then *Join Meshes*.  The model will recover all objects that have ever been a part of it and join them into a single object.
+-->
 
-### Attach Meshes to Model
-		
+*Join Meshes*は*Separate By Materials*と逆の操作です。インポートされたモデルを構成するすべてのオブジェクトを再統合するには、モデルに属するどれかのオブジェクトを選択し、*Join Meshes*を実行します。
+モデルに存在していたすべてのオブジェクトをひとつのオブジェクトに統合します。
+
+### Attach Meshes to Model / モデルにメッシュを取り付け
+
+<!--
 This will locate any meshes not part of an MMD-style model and attach them to the last material in the selected imported model.  To use this, select any part of any MMD-style model and *Attach Meshes to Model*.  There's no need to select any of the new meshes you wish to attach.  Meshes already part of an MMD-style model will not be affected (for instance, if you have imported two separate models into a single Blender scene.)
 
 If you are attaching to an MMD-style model that contains meshes, you may instead select the mesh you wish to attach and the model to which you desire it attached, then join those objects (ctrl-J).
+-->
 
-### Apply and Clean Bone Constraints
-		
+この機能は、MMD形式モデルに属していないメッシュを選択中のインポートされたモデルに最後尾の材質として追加します。この機能を使うには、任意のMMD形式モデルの任意の部分を選択して、*Attach Meshes to Model*します。取り付けたいメッシュを選択する必要はありません。メッシュがすでにMMD形式モデルのどれかに属している場合は、なにもしません。(例えば、ひとつのシーンにふたつの異なるインポートされたモデルが存在する場合)
+
+メッシュを含むMMD形式モデルに取り付けたい場合は、取り付けたいオブジェクトと対象モデルのオブジェクトを順に選択し、オブジェクトを統合(ctrl-J)することも出来ます。
+
+### Apply and Clean Bone Constraints / ボーンコンストレイントの適用と解除
+
+<!--
 MMD and Blender handle bone appends in different ways.  To translate between these, use *Apply* to translate appends into a form usable by Blender or *Clean* to translate appends into a form usable by MMD.  Bones will be cleaned automatically upon export.
+-->
 
-### Build and Clean Rigid Body
+MMDとBlenderは異なる方法でボーンに沿った動きを処理します。これらの相互変換を行うために、**Apply**でBlenderで扱えるようにボーンコンストレントを付加、または**Clean**でMMDで扱えるように付加されたボーンコンストレントを解除します。エクスポート時には、自動で解除されます。
 
+### Build and Clean Rigid Body / 剛体の構築とクリーン
+
+<!--
 Just as with bones, physics are handled differently by MMD and Blender.  Use *Build* to translate physics information into a form usable by Blender and *Clean* to translate physics information into a form usable by MMD.  Built physics can reduce performance significantly.  It's recommended to only build rigids when necessary-- generally, immediately prior to rendering.
+-->
 
-### Import Model
-		
+ボーンと同様に、物理演算もMMDとBlenderで異なります。物理演算の情報をBlenderで扱える形式に変換するには**Build**を使用します。またMMDで扱える形式に変換するには**Clean**を使用します。剛体を構築して物理演算が行われるようになるとパフォーマンスはかなり低下します。このため、剛体は必要な場合だけ構築することを推奨します。一般的には、レンダリングの直前に行います。
+
+### Import Model / モデルインポート
+
+<!--
 Imports a model intended for use with MMD (.pmx or .pmd) into Blender.
-		
-#### Mesh/Armature/Physics/Display/Morphs
-			
+-->
+
+MMD用に作成されたモデル(.pmxまたは.pmd)をBlenderにインポートします。
+
+#### Mesh/Armature/Physics/Display/Morphs / メッシュ/アーマチュア/物理演算/表示/モーフ
+
+<!--
 By disabling any of these buttons you can limit which elements of a model are imported into Blender.  By default, all elements are imported.
+-->
 
-#### Scale
-			
+これらのボタンを無効に設定することで、Blenderにインポートする要素を制限できます。デフォルトでは、全ての要素がインポートされます。
+
+#### Scale / 拡大縮小
+
+<!--
 Applies a scale (centered on the origin) to all elements of the model.  Smaller numbers lead to smaller imported models.  Default value is 1.0.
+-->
 
-#### Clean Model
-			
+指定された拡大率をモデルの全ての要素に適用します(原点を中心)。小さな値を指定するとインポートされるモデルは小さくなります。デフォルト値は1.0です。
+
+#### Clean Model / クリーンモデル
+
+<!--
 When checked, mmd_tools will attempt to repair invalid faces and vertices upon import.  It is nevertheless recommended that you validate and, if necessary, repair any model prior to importing into Blender.
+-->
 
-#### Remove Doubles
+チェックすると、mmd\_toolsは、不正な面や頂点をインポート前に修復します。Blenderへのインポート前にモデルを検証し、必要に応じて修復することを推奨します。
 
+#### Remove Doubles / 重複頂点の削除
+
+<!--
 When checked, vertices in the same location will be merged, duplicated faces will be removed.
+-->
 
-#### Fix IK Links
+チェックすると、同じ位置にある頂点がマージされ、重複した面が削除されます。
 
+#### Fix IK Links / IKリンクの修正
+
+<!--
 When checked, the bone's tail of IK links will be corrected.
+-->
+
+チェックすると、IKリンクのボーンのテールが修正されます。
 
 #### Rename Bones
-			
+
+<!--
 This will rename bones that use the standard MMD right/left nomenclature into a system that Blender can recognize, permitting appropriate mirroring.  (The export script will automatically revert names from saved versions.)
+-->
 
-#### Use MIP maps for UV textures
+これはボーン名をMMD標準の右/左の命名規約からBlenderで認識可能な形式(.L/.R)にリネームします。適切なミラーリングが可能になります。(エクスポートスクリプトでは保存された名称に自動で戻します)
+
+#### Use MIP maps for UV textures / UVテクスチャのミニマップを使う
 			
+<!--
 When checked, mmd_tools will generate mip-maps for the model's main texture.  The method for generating mip-maps can lead to artifacts, and so you may wish to disable this.
+-->
 
-#### Influence of .sph and .spa textures
-			
+チェックすると、mmd\_toolsはモデルのメインテクスチャのミニマップを生成します。ミニマップを生成する方法では、アーティファクトが発生する可能性があるため、無効にしたい場合があるでしょう。
+
+#### Influence of .sph and .spa textures / .sph,spaテクスチャの影響
+
+<!--
 These will reduce the influence of attached sphere textures, lightening multiplicative spheres and darkening additive spheres as the influence is reduced.  This is the same as reducing the diffuse color under the influence subsection of the specific texture in the Properties window.  This will not affect exports of the imported model.
+-->
 
-#### Log level and create log file
-			
+スフィアテクスチャの影響を減らします。影響を減らすと、除算スフィアを明るくし、加算スフィアを暗くします。これはプロパティウィンドウの指定テクスチャの影響サブセクションでディフューズ色を減らすのと同じです。インポートされたモデルのエクスポートには影響しません。
+
+(訳注: ここ動作が理解できていません)
+
+#### Log level and create log file / ログレベルとログファイル作成
+
+<!--			
 Specifies the verbosity of feedback from importing.  If enabled, the log file will be written to the same directory as the model being imported, in the format *[model file name]*.mmd_tools.import.log .
+-->
 
-### Export Model
+インポート時のフィードバックの詳細度を指定します。有効にすると、ログファイルがインポートされるモデルと同じディレクトリに *[model file name]*.mmd_tools.import.log の形式で書き出されます。
+
+### Export Model / モデルをエスクポート
 		
-#### Scale
+#### Scale / 拡大縮小
 			
+<!--
 Applies a scale (centered on the origin) to all elements of the model.  Smaller numbers lead to smaller exported models.  Default value is 1.0.
+-->
 
-#### Copy Textures
+指定された拡大率をモデルの全ての要素に適用します(原点を中心)。小さな値を指定するとエクスポートされるモデルは小さくなります。デフォルト値は1.0です。
+
+#### Copy Textures / テクスチャをコピー
 			
+<!--
 If enabled, any texture images referenced by the model will be written to the appropriate directory, relative to the exported model.  Existing files will be overwritten.  Even if a *Base Texture Folder* has been specified (below), textures will never be written to that folder, but only to the appropriate directory for the model based on its export path.
+-->
 
-#### Sort Materials
+有効にすると、モデルから参照されるテクスチャ画像がエクスポートされたモデルに関連付けられて適切なディレクトリに書き込まれます。すでに存在するファイルは上書きされます。 *Base Texture Folder*が指定されていても(下記)、テクスチャはそのフォルダには書き込まれません。エクスポートパスに基づいてモデルの適切なディレクトリにのみ書き込まれます。
+
+#### Sort Materials / 材質をソート
 	
+<!--
 When *Sort Materials* is enabled, mmd_tools will attempt to re-order your materials in a way least likely to cause transparency problems.  It does not take vertex or material morphs into account, and is less reliable than specifying a particular order via the *Material Sorter* (below).
+-->
 
-#### Visible Meshes Only
+*Sort Materials*が有効な場合、mmd_toolsは透過の問題を起こしにくい方法でマテリアルの並べ替えを試みます。
+これは、頂点や材質モーフを考慮してないので、*Material Sorter*(下記)で並び順を指定するよりも信頼性が低くなります。
 
+#### Visible Meshes Only / 可視メッシュのみ
+
+<!--
 When checked, the hidden/invisible meshes will not be exported.
+-->
 
-#### Sort Vertices
+チェックを付けると、非表示のメッシュはエクスポートされません。
+
+#### Sort Vertices / 頂点をソート
 			
+<!--
 By default, mmd_tools does not pay attention to vertex order, and may export vertices in any order that it deems fit.  This may affect some effects used via MME.  To write vertices in the original order from an imported file, enable *Custom*.  To write vertices in an order sorted by Blender, enable *Blender*.
+-->
 
-#### Log Level
+デフォルトでは、mmd\_toolsは、頂点の順序に注意を払わず、適当な順で頂点をエクスポートすることがあります。これは、MMEで使用される一部のエフェクトに影響することがあります。インポートしたファイルからの元の順序で頂点を書き出すには、*Custom*を有効にします。Blenerによってソートされた順で頂点を書き出すには*Blender*を有効にします。
+
+#### Log Level / ログレベル
 			
+<!--
 As with importing a model.  If enabled, a log file will be written to the destination directory.
+-->
 
-### Import Motion
+モデルをインポートする場合と同様です。有効にするとログファイルが出力ディレクトリに書き出されます。
+
+### Import Motion / モーションをインポート
 	
+<!--
 Allows you to load a **.vmd** file as a set of animation keyframes into Blender.  To load an animation, begin by selecting a valid MMD model, such as one that has been imported, by selecting the base parent object from the Outliner (see below).  Then *Import Motion*.
 
 Motions can also be imported onto Camera objects.  This will convert them to MMD Camera objects.  Select a Camera object (the main parent), then *Import Motion*, selecting an appropriate **.vmd**.  Import options are the same as when importing an animation onto a model.
+-->
 
-#### Scale
-			
+**.vmd**ファイルを一連のアニメーションキーフレームとしてBlenderに読み込むことが出来ます。 
+アニメーションを読み込むには、まずにインポートされたモデルなど有効なMMDモデルをアウトライナーから基となる親オブジェクトを選択する（下記）などで選択します。次に*Import Motion*をクリックし、適切な**.vmd**を選択します。
+
+(訳注: ボーンアニメーションはアーマチュアを選択してインポート、モーフはメッシュを選択してインポートします)
+
+#### Scale / 拡大縮小
+
+<!--			
 *Scale* will be applied to any bone movement.  Smaller numbers create smaller movements.  It's recommended to use the same scale with which a model has been imported.
+-->
 
-#### Margin
+*Scale*はポーンの移動量に適用されます。小さな値を指定すると動きが小さくなります。モデルをインポートしたときのscaleと同じ値を使用することを推奨します。
+
+#### Margin / マージン
 	
+<!--
 If a *Margin* is specified, a number of empty frames (equal to the *Margin*) will be inserted at the beginning of the animation, before the initial, imported keyframe.
+-->
 
-#### Bone Map
+*Margin*を指定した場合、(*Margin*と同じ数の)空フレームがインポートしたキーフレームの前に追加されます。
+
+
+#### Bone Map / ボーンマップ
 	
+<!--
 *Bone Map* determines how bones specified in a **.vmd** will be mapped onto an armature.  With *Renamed Bones*, the motions bone identifiers will be renamed on import in the same manner as for models imported with *Rename Bones* (above), then applied based on the model's bone names in Blender.  With *PMX*, the motion's bone names will be checked against the model's stored bone names, rather than Blender's displayed bone names.  With *Blender*, the motion's bone names will be checked against the actual names of bones used in Blender.
+-->
 
-#### Treat Current Pose as Rest Pose
+*Bone Map*は、**.vmd**のボーンをどのようにアーマチュアにマッピングするかを決定します。
+*Renamed Bones* では、モーションのボーン名は*Rename Bones*を指定してモデルをインポートしたとき(上記)と同じ方法でリネームされ、Blender上でのボーン名に基づいて適用されます。
+*PMX*では、モーションのボーン名は、Blender上のボーン名ではなく、モデルに保存されているボーン名と照合されます。(訳注: MMD Bone Tools / Name)
+*Blender*では、モーションのボーン名は、Blender上でのボーンの実際の名称と照合されます。
 
+#### Treat Current Pose as Rest Pose / 現在のポーズをレストポーズとして扱う
+
+<!--
 If enabled, current model pose will be treated as its rest pose. Useful for importing T-pose based motion to A-pose based model, etc.
+-->
 
-#### Update Scene Settings
+有効にした場合、現在のポーズがレストポーズとして扱われます。TスタンスのモーションをAスタンスのモデルにインポートするのに便利です。
+
+#### Update Scene Settings / シーン設定を更新
 	
+<!--
 If enabled, this will tell Blender to use 30 frames per second.  The frame range will also be expanded as necessary to include the complete imported motion.
+-->
 
-### Export Motion
+有効にした場合、Blenderに30FPSを使うように指示します。フレーム範囲もインポートするすべてのモーションを含むのに必要なだけ拡張されます。
 
+### Export Motion / モーションをエクスポート
+
+<!--
 Basic support for exporting motions is now available. Currently, it can export bone animation, shape key animation, and camera/lamp animation, but self shadow, and other vmd specific animations are not supported yet. Also keep in mind these notes/issues:
 
 * Support f-curves only, drivers or NLA tracks are not supported. You may bake the animation to a new action if you want to export a final animation.
 * The interpolations of bone rotation and camera rotation may not look right, since MMD use the same interpolation for all channels of rotation (x, y, z, w).
 * In blender, select root empty object to export model animation (bone and shape key), select armature object to export bone animation only, select mesh object to export shape key animation only, select MMD camera object to export camera animation. And only active object's animation will be exported.
 * Bone names are limited to 15 bytes (about 7 words of unicode character), there is no error message, just remember to keep bone names short.
+-->
 
+モーションをエクスポートする基本的な機能が利用可能になりました。現在は、ボーンアニメーション、シェイプキーアニメーション、カメラ/ランプアニメーションをエクスポートできますが、セルフシャドウやその他VMD固有のアニメーションはまだサポートされていません。また以下のノートと問題を念頭に置いてください。
 
-## Display Items
+* f-curveのみサポートされます。ドライバやNLAトラックはサポートされていません。完成したアニメーションを書き出したい場合は、新規アクションにベイクすることができます。
+* ボーンの回転の補完とカメラの回転は正しくないかもしれません。MMDはすべての回転成分(x, y, z, w)に対して同じ補完を使用するためです。
+* Blender上で、モデルアニメーション(ボーンとシェイプキー)をエクスポートするにはルートのエンプティを選択、ボーンアニメーションのみをエクスポートするにはアーマチュアを選択、シェイプキーアニメーションのみをエクスポートするにはメッシュオブジェクトを選択、カメラアニメーションをエクスポートするにはMMD Cameraオブジェクトを選択。またアクティブなオブジェクトのアニメーションのみがエクスポートされます。
+* ボーン名は15バイト(ユニコード文字で約7文字)の制限がありますがエラーメッセージはありません。ボーン名を短くすることを忘れないでください。
+
+## Display Items / 表示枠
 	
+
+<!--
 *Display Items* allows you to edit the display panel necessary for MMD's handling of animation.  The top panel allows the selection or creation of display groups that may be selected, edited, reordered, deleted, or created.  The bottom panel shows the elements of that group, which may be similarly selected or edited.  Note that selecting, for instance, a bone and changing its type to Morph will lead to problems with MMD.
 
 When a bone entry has been selected, its corresponding bone can be rapidly selected from the *Display Items* subsection through the *Select* button.
+-->
 
-## Morph Tools
+*Display Items*は、MMDのアニメーション処理に必要な表示枠を編集できます。
+上のパネルでは、表示枠のグループの選択または作成が可能で、選択、編集、順序変更、削除作成ができるでしょう。
+下のパネルには、そのグループの要素が表示され、同様に選択、編集ができます。ボーンを選択して、そのタイプをモーフに変更するとMMDで問題が起きることに注意してください。
+
+ボーンエントリを選択して、*Display Items*サブセクションの*Select*ボタンをクリックすると対応するボーンが迅速に選択できます。
+
+(訳注: Display Items -> Display Panelに名称が変更されている)
+
+## Morph Tools / モーフツール
 	
+<!--
 Morph Tools allows you to edit the MMD specific paramters of morphs.  Blender respects only vertex morphs, in the form of shape keys (see below).  However, morph parameters should be preserved through import-export cycles, and can be edited from this panel.  If a morph is not yet placed in the display panel, an **i** icon will be displayed to the right of the morph in the topmost panel of *Morph Tools*.
+-->
 
-## Rigid Bodies
+Morph Toolsでは、モーフのMMD固有のパラメータを編集できます。
+Blenderは、シェイプキーの形で頂点モーフのみを維持します。しかし、MMDモーフのパラメータはインポートエクスポートのサイクルで維持するべきで、このパネルで編集できます。
+モーフがまだ表示枠に登録されていない場合は、*Morph Tools*の一番上のパネルのモーフの右に**i**アイコンが表示されます。
+
+## Rigid Bodies / 剛体
 	
+<!--
 This subsection provides a list of rigid bodies contained in the selected model.  They can be rapidly selected from this panel.
+-->
 
-## Joints
+このサブセクションは、選択したモデルに含まれる剛体のリストを提供します。それらはこのパネルから迅速に選択できます。
+
+(訳注: ドキュメント未ですがモデルに剛体を追加できます)
+
+## Joints / ジョイント
 	
+<!--
 This subsection provides a list of joints contained in the selected model.  They can be rapidly selected from this panel.
+-->
+このサブセクションは、選択したモデルに含まれるジョイントのリストを提供します。それらはこのパネルから迅速に選択できます。
 
-# mmd_utils Toolshelf Tab
+# mmd_utils Toolshelf Tab / mmd_utilsツールシェルフタブ
 
-## Material Sorter
+(訳注: このタブは現在は**MMD**タブに統一されています)
+
+## Material Sorter / 材質順序変更
 	
+<!--
 For situations where it is important (generally having to do with transparency), *Material Sorter* allows specification of material order.  It will allow sorting of any materials contained within a single object, and so is no longer of use once a model has been separated by materials.
+-->
 
-## Meshes Sorter
+材質の順序が重要な場合は（一般的に透過材質と関連しています）、材質の順序を指定できます。
+これはひとつのオブジェクト内の材質をソートできます。なので、モデルを材質ごとに分割(**Separate By Material**)した場合は使用できなくなります。
+
+## Meshes Sorter / メッシュ順序変更
 	
+<!--
 *Meshes Sorter* allows rapid selection of any of the sub-objects of an MMD model, for use after it has been separated by materials.  Changes to the order of the meshes will be maintained through exports or *Join Meshes* (above).
+-->
 
-# Properties Window
-## Materials
-### MMD Material
+*Meshes Sorter*では、モデルを材質ごとに分割(**Separate by Material**)したあとのMMDモデルのサブオブジェクトを素早く選択できます。
+メッシュ順序の変更は、エクスポートやメッシュ統合(**Join Meshes**)を通して維持されます。
+
+(訳注: 分割後のオブジェクトの順序が材質の順序に適用されます)
+
+# Properties Window / プロパティウィンドウ
+## Materials / 材質
+### MMD Material / MMD材質
 	
+<--
 Using the information in the *MMD Material* subsection of the Material tab of the Properties window, you may alter any of the material parameters used by MMD.  Note that while changing any of these will affect both the Blender render and any exported model, changing Blender specific alternatives will affect only the Blender render, but not any exported model.  For example, changing the *Specular Color* field of *MMD Material* will change Blender's specular highlights (in the Specular field of the Specular subsection), but changing Blender's Specular will not change the *Specular Color* in *MMD Material*.  *Edge Line* is not implemented in Blender rendering by mmd_tools, but edge related changes made in the *MMD Material* subsection will affect exported models.
+-->
+
 
 ### MMD Texture
 	
