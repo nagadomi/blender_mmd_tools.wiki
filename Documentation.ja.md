@@ -151,13 +151,13 @@ This will rename bones that use the standard MMD right/left nomenclature into a 
 
 これはボーン名をMMD標準の右/左の命名規約からBlenderで認識可能な形式(.L/.R)にリネームします。適切なミラーリングが可能になります。(エクスポートスクリプトでは保存された名称に自動で戻します)
 
-#### Use MIP maps for UV textures / UVテクスチャのミニマップを使う
+#### Use MIP maps for UV textures / UVテクスチャのミップマップを使う
 			
 <!--
 When checked, mmd_tools will generate mip-maps for the model's main texture.  The method for generating mip-maps can lead to artifacts, and so you may wish to disable this.
 -->
 
-チェックすると、mmd\_toolsはモデルのメインテクスチャのミニマップを生成します。ミニマップを生成する方法では、アーティファクトが発生する可能性があるため、無効にしたい場合があるでしょう。
+チェックすると、mmd\_toolsはモデルのメインテクスチャのミップマップを生成します。ミップマップを生成する方法では、アーティファクトが発生する可能性があるため、無効にしたい場合があるでしょう。
 
 #### Influence of .sph and .spa textures / .sph,spaテクスチャの影響
 
